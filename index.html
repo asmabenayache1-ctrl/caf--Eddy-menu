@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu · Eden & Tradition / Eddy Café</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+        body {
+            background: #faf7f2;
+            padding: 2rem 1.5rem;
+            color: #2e241f;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08), 0 8px 16px rgba(0,0,0,0.05);
+            padding: 2.5rem 2rem;
+        }
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d4c4b2;
+            padding-bottom: 1.5rem;
+        }
+        .header-text h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #3b2b23;
+            line-height: 1.2;
+        }
+        .header-text h1 span {
+            font-weight: 300;
+            color: #b47d5e;
+            display: block;
+            font-size: 1.6rem;
+        }
+        .header-text .sous-titre {
+            font-size: 1rem;
+            color: #7f6b5c;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+        .qr-placeholder {
+            background: #f1ebe6;
+            width: 110px;
+            height: 110px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #7f5e4b;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 2px dashed #bcaa9b;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+        .qr-placeholder svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 6px;
+            opacity: 0.6;
+        }
+        .qr-placeholder p {
+            background: white;
+            padding: 4px 8px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #5e3e2e;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem 1.8rem;
+        }
+        .category {
+            break-inside: avoid;
+            background: #fffdfb;
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem 1.5rem;
+            border: 1px solid #efe5dd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: all 0.15s;
+        }
+        .category:hover {
+            border-color: #dbbcac;
+        }
+        .category h2 {
+            font-size: 1.7rem;
+            font-weight: 400;
+            border-bottom: 3px solid #e2cfc2;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            color: #4d362b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .category h2 small {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #b48d77;
+            margin-left: auto;
+        }
+        .subcategory {
+            margin: 1rem 0 0.8rem 0;
+        }
+        .subcategory h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #b07d62;
+            margin-bottom: 0.5rem;
+            padding-left: 0.2rem;
+            border-left: 4px solid #dbbaa8;
+            padding-left: 10px;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.45rem 0.2rem;
+            border-bottom: 1px dotted #f0e1d8;
+            font-size: 1rem;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item-name {
+            font-weight: 400;
+            color: #352a23;
+        }
+        .item-price {
+            font-weight: 500;
+            color: #8b5a42;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+        .item-price::after {
+            content: " DA";
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #ad826b;
+        }
+        .note {
+            font-size: 0.85rem;
+            color: #a4826e;
+            margin-top: 0.2rem;
+            font-style: italic;
+            background: #f9f3ef;
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #9b8476;
+            border-top: 2px solid #eadbd2;
+            padding-top: 1.5rem;
+        }
+        .footer p:first-child {
+            font-weight: 500;
+            color: #735f52;
+        }
+        .footer .signature {
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            color: #b29483;
+        }
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .container { padding: 1.5rem 1rem; }
+            .header { flex-direction: column; align-items: start; gap: 1rem; }
+            .qr-placeholder { align-self: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-text">
+            <h1>
+                Eden & Tradition<br>
+                <span>Café · Eddy Café</span>
+            </h1>
+            <div class="sous-titre">Cafétéria tradition · Didouche Mourad</div>
+        </div>
+        <div class="qr-placeholder" title="Placez ici votre QR code (lien vers le site ou contact)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="8" height="8" rx="1" ry="1"></rect><rect x="14" y="2" width="8" height="8" rx="1" ry="1"></rect>
+                <rect x="14" y="14" width="8" height="8" rx="1" ry="1"></rect><rect x="2" y="14" width="8" height="8" rx="1" ry="1"></rect>
+                <line x1="6" y1="6" x2="6" y2="6.01"></line><line x1="18" y1="6" x2="18" y2="6.01"></line>
+                <line x1="6" y1="18" x2="6" y2="18.01"></line><line x1="18" y1="18" x2="18" y2="18.01"></line>
+            </svg>
+            <p>QR code</p>
+            <span style="font-size:0.6rem; margin-top:4px;">(scannez pour voir le menu)</span>
+        </div>
+    </div>
+
+    <div class="menu-grid">
+        <!-- BOISSONS CHAUDES -->
+        <div class="category">
+            <h2>☕ Boissons chaudes</h2>
+            <div class="subcategory">
+                <h3>Classiques</h3>
+                <div class="item"><span class="item-name">Arabica</span><span class="item-price">100</span></div>
+                <div class="item"><span class="item-name">Lavaza</span><span class="item-price">200</span></div>
+                <div class="item"><span class="item-name">Davidoff</span><span class="item-price">250</span></div>
+                <div class="item"><span class="item-name">Café l’or</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Nespresso</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Illy</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Lait chaud</span><span class="item-price">100</span></div>
+                <div class="item"><span class="item-name">Café au lait</span><span class="item-price">100</span></div>
+                <div class="item"><span class="item-name">Café Latte</span><span class="item-price">200</span></div>
+                <div class="item"><span class="item-name">Lait au chocolat</span><span class="item-price">250</span></div>
+            </div>
+            <div class="subcategory">
+                <h3>Infusions & Thés</h3>
+                <div class="item"><span class="item-name">Thé menthe</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Thé citron</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Thé fruits des bois</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Thé caramel</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Thé Lipton</span><span class="item-price">150</span></div>
+            </div>
+            <div class="subcategory">
+                <h3>Machiattois</h3>
+                <div class="item"><span class="item-name">Noisette</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Litchi</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Miel</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Tiramisu</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Fruit de la passion</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Banane verte</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Vanille</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Caramel</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Chocolat</span><span class="item-price">400</span></div>
+            </div>
+            <div class="subcategory">
+                <h3>Cappuccinos</h3>
+                <div class="item"><span class="item-name">Classique</span><span class="item-price">250</span></div>
+                <div class="item"><span class="item-name">Noisette</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Litchi</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Miel</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Tiramisu</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Fruit de la passion</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Banane verte</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Vanille</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Caramel</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Chocolat</span><span class="item-price">300</span></div>
+            </div>
+            <div class="subcategory">
+                <h3>Tisanes</h3>
+                <div class="item"><span class="item-name">Gingembre</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Verveine</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Menthe</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Poulet*</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Graines de fenouil</span><span class="item-price">150</span></div>
+                <div class="note">* Poulet : probablement une erreur, se renseigner</div>
+            </div>
+        </div>
+
+        <!-- BOISSONS FRAÎCHES & COCKTAILS -->
+        <div class="category">
+            <h2>🍹 Boissons fraîches</h2>
+            <div class="subcategory">
+                <h3>Mojitos</h3>
+                <div class="item"><span class="item-name">Mojito citron-menthe</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Mojito orange</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Mojito fruits rouges</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Mojito mangue</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Mojito fruits de la passion</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Mojito ananas</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Mojito bleu</span><span class="item-price">500</span></div>
+            </div>
+            <div class="subcategory">
+                <h3>Cocktails & Jus</h3>
+                <div class="item"><span class="item-name">Jus d’orange</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Jus de citron</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Jus de grenade (saison)</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Jus de fraise (saison)</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Jus de fraise et menthe</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Jus de pomme / banane</span><span class="item-price">500</span></div>
+                <div class="item"><span class="item-name">Cocktail de fruits</span><span class="item-price">500</span></div>
+            </div>
+            <div class="subcategory">
+                <h3>Eaux & gazeuses</h3>
+                <div class="item"><span class="item-name">Eau minérale</span><span class="item-price">50</span></div>
+                <div class="item"><span class="item-name">Eau gazeuse (ifri)</span><span class="item-price">100</span></div>
+                <div class="item"><span class="item-name">Canette (coca cola)</span><span class="item-price">150</span></div>
+                <div class="item"><span class="item-name">Diabolo (menthe-grenadine)</span><span class="item-price">200</span></div>
+                <div class="item"><span class="item-name">Indien</span><span class="item-price">300</span></div>
+            </div>
+        </div>
+
+        <!-- BOISSONS GLACÉES -->
+        <div class="category">
+            <h2>🧊 Boissons glacées</h2>
+            <div class="item"><span class="item-name">Les glacés</span><span class="item-price">200</span></div>
+            <div class="item"><span class="item-name">Café glacé simple</span><span class="item-price">300</span></div>
+            <div class="item"><span class="item-name">Café glacé (parfum au choix)</span><span class="item-price">300</span></div>
+            <div class="item"><span class="item-name">Thé glacé (menthe, citron, caramel, fruits des bois)</span><span class="item-price">350</span></div>
+        </div>
+
+        <!-- PÂTISSERIE / GÂTEAUX -->
+        <div class="category">
+            <h2>🍰 Pâtisserie</h2>
+            <div class="subcategory">
+                <h3>Gâteaux</h3>
+                <div class="item"><span class="item-name">Tarte aux pommes</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Tarte au citron</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Tiramisu</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Cheesecake</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Gâteau rafaelo</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Gâteau chocolat-francoise</span><span class="item-price">450</span></div>
+                <div class="item"><span class="item-name">Fraisier</span><span class="item-price">450</span></div>
+                <div class="item"><span class="item-name">Amandine</span><span class="item-price">400</span></div>
+                <div class="item"><span class="item-name">Gâteau pistache</span><span class="item-price">450</span></div>
+            </div>
+        </div>
+
+        <!-- CRÊPES & GOURMETS -->
+        <div class="category">
+            <h2>🥞 Gourmets</h2>
+            <div class="subcategory">
+                <h3>Crêpes sucrées</h3>
+                <div class="item"><span class="item-name">Confiture (fraise/abricot)</span><span class="item-price">300</span></div>
+                <div class="item"><span class="item-name">Nutella</span><span class="item-price">650</span></div>
+                <div class="item"><span class="item-name">Nutella banane</span><span class="item-price">650</span></div>
+                <div class="item"><span class="item-name">Nutella fraise</span><span class="item-price">650</span></div>
+                <div class="item"><span class="item-name">Nutella ananas</span><span class="item-price">750</span></div>
+                <div class="item"><span class="item-name">Nutella aux fruits</span><span class="item-price" style="color:#b07d62;">(prix non indiqué)</span></div>
+            </div>
+        </div>
+
+        <!-- LÉGUMES (fruits) -->
+        <div class="category">
+            <h2>🍓 Légumes / Fruits</h2>
+            <div class="item"><span class="item-name">Banane</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Pomme</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Fraise</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Framboise</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Fruits rouges</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Ananas</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Mangue</span><span class="item-price">500</span></div>
+        </div>
+
+        <!-- MILKSHAKES -->
+        <div class="category">
+            <h2>🥤 Milkshakes</h2>
+            <div class="item"><span class="item-name">Banane</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Fraise</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Chocolat</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Chocolat-banane</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Caramel</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Vanille</span><span class="item-price">500</span></div>
+        </div>
+
+        <!-- VIENNOISERIES -->
+        <div class="category">
+            <h2>🥐 Viennoiseries</h2>
+            <div class="item"><span class="item-name">Croissant au beurre</span><span class="item-price">100</span></div>
+            <div class="item"><span class="item-name">Pain au chocolat et au beurre</span><span class="item-price">100</span></div>
+            <div class="item"><span class="item-name">Pain suisse</span><span class="item-price">150</span></div>
+            <div class="item"><span class="item-name">Chausson aux pommes</span><span class="item-price">150</span></div>
+            <div class="item"><span class="item-name">Cookies</span><span class="item-price">150</span></div>
+        </div>
+
+        <!-- GAUFRES -->
+        <div class="category">
+            <h2>🧇 Gaufres</h2>
+            <div class="item"><span class="item-name">Confiture</span><span class="item-price">350</span></div>
+            <div class="item"><span class="item-name">Nutella</span><span class="item-price">500</span></div>
+            <div class="item"><span class="item-name">Nutella banane</span><span class="item-price">650</span></div>
+            <div class="item"><span class="item-name">Nutella aux fruits</span><span class="item-price">700</span></div>
+        </div>
+
+        <!-- SUPPLÉMENTS -->
+        <div class="category">
+            <h2>➕ Suppléments</h2>
+            <div class="item"><span class="item-name">Chantilly</span><span class="item-price">50</span></div>
+            <div class="item"><span class="item-name">Nutella</span><span class="item-price">100</span></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Eden & Tradition · Café Café · EDDY CAFÉ Cafeteria Tradition</p>
+        <p class="signature">Didouche Mourad — Fella Djari (avis, il y a 4 ans)</p>
+        <p style="margin-top: 0.8rem; font-size:0.8rem;">📸 QR code à personnaliser (lien vers votre site, menu numérique, contact…)</p>
+    </div>
+</div>
+<!-- Petit commentaire : le prix "Nutella aux fruits" n’était pas indiqué sur la photo, un supplément "Légumes" a été conservé tel quel -->
+</body>
+</html>
